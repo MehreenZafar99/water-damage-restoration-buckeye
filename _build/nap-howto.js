@@ -93,7 +93,8 @@ for (const file of walk(ROOT)) {
   const before = html;
   const matches = html.match(TRUNCATED_RE);
   if (matches) {
-    html = html.replace(TRUNCATED_RE, NAP_BLOCK);
+    // Use a function replacer so "$$" in priceRange is not treated as a $-pattern
+    html = html.replace(TRUNCATED_RE, () => NAP_BLOCK);
     napHits += matches.length;
     if (html !== before) {
       fs.writeFileSync(file, html);
